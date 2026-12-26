@@ -1,0 +1,56 @@
+<%- include('partials/header') %>
+
+<section class="card">
+  <div class="intro">
+    <h1>Your passwords, locked down.</h1>
+    <p>Create an account, choose a master password, and store credentials encrypted with ChaCha20-Poly1305.</p>
+  </div>
+
+  <% if (error) { %>
+    <div class="alert alert-error" role="alert"><%= error %></div>
+  <% } %>
+
+  <div class="grid two-columns">
+    <section class="panel" aria-labelledby="signup-heading">
+      <h2 id="signup-heading">Create account</h2>
+      <form method="post" action="/auth/signup" novalidate>
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <div class="field">
+          <label for="signup-email">Email</label>
+          <input id="signup-email" name="email" type="email" inputmode="email"
+                 autocomplete="username" maxlength="254" required
+                 placeholder="you@example.com" value="<%= email %>">
+        </div>
+        <div class="field">
+          <label for="signup-password">Account password</label>
+          <input id="signup-password" name="password" type="password"
+                 autocomplete="new-password" minlength="8" maxlength="128" required
+                 placeholder="At least 8 characters">
+          <p class="hint">Used only to sign in. Your master password encrypts the vault.</p>
+        </div>
+        <button class="btn btn-primary btn-full" type="submit">Sign up</button>
+      </form>
+    </section>
+
+    <section class="panel" aria-labelledby="signin-heading">
+      <h2 id="signin-heading">Sign in</h2>
+      <form method="post" action="/auth/login" novalidate>
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <div class="field">
+          <label for="signin-email">Email</label>
+          <input id="signin-email" name="email" type="email" inputmode="email"
+                 autocomplete="username" maxlength="254" required
+                 placeholder="you@example.com" value="<%= email %>">
+        </div>
+        <div class="field">
+          <label for="signin-password">Account password</label>
+          <input id="signin-password" name="password" type="password"
+                 autocomplete="current-password" maxlength="128" required>
+        </div>
+        <button class="btn btn-secondary btn-full" type="submit">Sign in</button>
+      </form>
+    </section>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

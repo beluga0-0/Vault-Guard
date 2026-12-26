@@ -1,0 +1,36 @@
+<%- include('partials/header') %>
+
+<section class="card card-narrow">
+  <div class="intro">
+    <h1>Create your master password</h1>
+    <p>This is the only key that unlocks your vault. It is never stored — only a verification value is saved. Choose at least 12 characters and keep it safe.</p>
+  </div>
+
+  <% if (error) { %>
+    <div class="alert alert-error" role="alert"><%= error %></div>
+  <% } %>
+
+  <form method="post" action="/master/setup" novalidate>
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <div class="field">
+      <label for="masterPassword">Master password</label>
+      <input id="masterPassword" name="masterPassword" type="password"
+             autocomplete="new-password" minlength="12" maxlength="128" required
+             aria-describedby="master-hint">
+      <p class="hint" id="master-hint">Minimum 12 characters. This cannot be recovered.</p>
+    </div>
+    <div class="field">
+      <label for="confirmPassword">Confirm master password</label>
+      <input id="confirmPassword" name="confirmPassword" type="password"
+             autocomplete="new-password" minlength="12" maxlength="128" required>
+    </div>
+    <button class="btn btn-primary btn-full" type="submit">Create master password</button>
+  </form>
+
+  <form method="post" action="/logout" class="secondary-form">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <button class="btn btn-link" type="submit">Sign out instead</button>
+  </form>
+</section>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,29 @@
+<%- include('partials/header') %>
+
+<section class="card card-narrow">
+  <div class="intro">
+    <h1>Unlock your vault</h1>
+    <p>Signed in as <strong><%= email %></strong>. Enter your master password to derive the vault key for this session.</p>
+  </div>
+
+  <% if (error) { %>
+    <div class="alert alert-error" role="alert"><%= error %></div>
+  <% } %>
+
+  <form method="post" action="/master/unlock" novalidate>
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <div class="field">
+      <label for="masterPassword">Master password</label>
+      <input id="masterPassword" name="masterPassword" type="password"
+             autocomplete="current-password" maxlength="128" required autofocus>
+    </div>
+    <button class="btn btn-primary btn-full" type="submit">Unlock vault</button>
+  </form>
+
+  <form method="post" action="/logout" class="secondary-form">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <button class="btn btn-link" type="submit">Use a different account</button>
+  </form>
+</section>
+
+<%- include('partials/footer') %>

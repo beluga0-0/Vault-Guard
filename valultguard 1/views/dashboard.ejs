@@ -1,0 +1,87 @@
+<%- include('partials/header') %>
+
+<div class="dashboard-head">
+  <div>
+    <h1>Your vault</h1>
+    <p class="muted">Signed in as <strong><%= email %></strong></p>
+  </div>
+  <form method="post" action="/logout">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <button class="btn btn-link" type="submit">Sign out</button>
+  </form>
+</div>
+
+<% if (saved) { %>
+  <div class="alert alert-success" role="status">Entry saved securely.</div>
+<% } %>
+<% if (error) { %>
+  <div class="alert alert-error" role="alert"><%= error %></div>
+<% } %>
+
+<section class="card" aria-labelledby="add-heading">
+  <h2 id="add-heading">Add an entry</h2>
+  <form method="post" action="/entries" novalidate>
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <div class="grid three-columns">
+      <div class="field">
+        <label for="appName">Application / website</label>
+        <input id="appName" name="appName" type="text" maxlength="100" required
+               placeholder="e.g. example.com">
+      </div>
+      <div class="field">
+        <label for="username">Username / email</label>
+        <input id="username" name="username" type="text" maxlength="200" required
+               autocomplete="off" placeholder="you@example.com">
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" maxlength="200" required
+               autocomplete="new-password" placeholder="••••••••">
+      </div>
+    </div>
+    <button class="btn btn-primary" type="submit">Save entry</button>
+  </form>
+</section>
+
+<section class="card" aria-labelledby="entries-heading">
+  <div class="section-head">
+    <h2 id="entries-heading">Saved entries</h2>
+    <span class="count" aria-label="<%= entries.length %> entries"><%= entries.length %></span>
+  </div>
+
+  <% if (entries.length === 0) { %>
+    <p class="empty">No entries yet. Add your first one above.</p>
+  <% } else { %>
+    <ul class="entry-list">
+      <% entries.forEach(function (entry) { %>
+        <li class="entry">
+          <div class="entry-row">
+            <div class="entry-name">
+              <span class="entry-icon" aria-hidden="true"><%= entry.app_name.charAt(0).toUpperCase() %></span>
+              <span>
+                <strong><%= entry.app_name %></strong>
+                <small class="muted">Added <%= entry.created_at.slice(0, 10) %></small>
+              </span>
+            </div>
+            <form method="post" action="/entries/<%= entry.id %>/reveal">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <button class="btn btn-small btn-secondary" type="submit">Reveal</button>
+            </form>
+          </div>
+
+          <% if (revealed && revealed.id === entry.id) { %>
+            <div class="revealed" role="region" aria-label="Decrypted credentials for <%= entry.app_name %>">
+              <dl>
+                <div><dt>Username</dt><dd class="secret"><%= revealed.username %></dd></div>
+                <div><dt>Password</dt><dd class="secret"><%= revealed.password %></dd></div>
+              </dl>
+              <a class="btn btn-small btn-link" href="/dashboard">Hide</a>
+            </div>
+          <% } %>
+        </li>
+      <% }); %>
+    </ul>
+  <% } %>
+</section>
+
+<%- include('partials/footer') %>
